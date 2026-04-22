@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="./index/index.js" defer></script>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mindful Moms — Resource Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;500;600;700;800&display=swap');
+:root{
+  --br-dk:#5C3120;--br-md:#A0603C;--br-lt:#C9956A;
+  --rose-dk:#A85668;--rose:#C07888;--rose-lt:#DFACE0;
+  --blush:#F0D2DA;--blush-xs:#FDF4F6;
+  --cream:#F5EDE3;--ivory:#FBF7F3;
+  --ink:#3A2018;--muted:#8A6A58;--muted-lt:#B89A8A;
+  --ok:#3D7A55;--warn:#C07830;--err:#B83840;
+  --grad:linear-gradient(140deg,#5C3120 0%,#A0603C 40%,#A85668 75%,#C9956A 100%);
+  --grad-rose:linear-gradient(135deg,#A85668,#C07888);
+  --sh:0 4px 16px rgba(90,48,32,.10);
+  --sh2:0 8px 28px rgba(90,48,32,.14);
+  --sh3:0 16px 48px rgba(90,48,32,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;font-weight:700;line-height:1.15}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;border-radius:999px;transition:all .2s;white-space:nowrap;text-decoration:none;outline:none}
+.btn:focus{outline:2px solid var(--br-md);outline-offset:2px}
+.btn:disabled,.btn.disabled{opacity:.6;cursor:not-allowed;pointer-events:none}
+.btn-lg{padding:15px 34px;font-size:15px}
+.btn-md{padding:11px 26px;font-size:13px}
+.btn-sm{padding:8px 18px;font-size:12px}
+.btn-xs{padding:5px 13px;font-size:11px}
+.btn-prim{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(90,48,32,.3)}
+.btn-prim:hover{box-shadow:0 10px 28px rgba(90,48,32,.42);transform:translateY(-1px)}
+.btn-prim:active{transform:translateY(0);box-shadow:0 4px 12px rgba(90,48,32,.25)}
+.btn-rose{background:var(--grad-rose);color:#fff;box-shadow:0 6px 18px rgba(168,86,104,.3)}
+.btn-rose:hover{box-shadow:0 10px 26px rgba(168,86,104,.4);transform:translateY(-1px)}
+.btn-rose:active{transform:translateY(0);box-shadow:0 4px 12px rgba(168,86,104,.25)}
+.btn-ghost{background:transparent;border:2px solid var(--br-md);color:var(--br-md)}
+.btn-ghost:hover{background:var(--cream);border-color:var(--br-dk)}
+.btn-ghost:active{background:rgba(160,96,60,.12)}
+.btn-white{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-white:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.5)}
+.btn-white:active{background:rgba(255,255,255,.12)}
+.btn-cream{background:var(--cream);color:var(--ink);border:1.5px solid rgba(160,96,60,.22)}
+.btn-cream:hover{background:#F0E3D6;border-color:var(--br-md)}
+.btn-cream:active{background:#E8D8CC}
+/* Global button styling for all buttons */
+button{transition:all .2s;outline:none;border:none}
+button:focus{outline:2px solid var(--br-md);outline-offset:2px}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.6;cursor:not-allowed;pointer-events:none}
+a[class*="btn"]:focus{outline:2px solid var(--br-md);outline-offset:2px}
+/* Inline styled button effects */
+button[style*="background:#fff"]:hover{background:rgba(160,96,60,.05)!important}
+button[style*="background:var(--cream)"]:hover{background:#f0e3d6!important}
+button[style*="background:var(--grad)"]:hover{box-shadow:0 8px 24px rgba(90,48,32,.25)!important;transform:translateY(-2px)}
+/* Inputs */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+.inp{width:100%;padding:13px 16px;border-radius:14px;border:2px solid rgba(160,96,60,.22);background:#fff;font-family:'Nunito',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border-color .18s}
+.inp:focus{border-color:var(--br-md);box-shadow:0 0 0 4px rgba(160,96,60,.1)}
+.inp.ph{color:var(--muted-lt)}
+.inp.err-state{border-color:var(--err)}
+.inp.ok-state{border-color:var(--ok)}
+.inp-err{font-size:11px;color:var(--err);margin-top:5px;font-weight:600}
+.inp-ok{font-size:11px;color:var(--ok);margin-top:5px;font-weight:600}
+/* Cards */
+.card{background:#fff;border:2px solid rgba(160,96,60,.12);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.card-cream{background:var(--cream);border:2px solid rgba(160,96,60,.16);border-radius:24px;padding:24px}
+.card-hero{background:var(--grad);border-radius:24px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--sh3)}
+.card-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 15%,rgba(240,210,218,.18) 0,transparent 55%),radial-gradient(ellipse at 5% 90%,rgba(201,149,106,.22) 0,transparent 45%);pointer-events:none}
+.card-hero>*{position:relative}
+/* Tags & Badges */
+.tag{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.tag-br{background:rgba(160,96,60,.12);color:var(--br-md);border:1.5px solid rgba(160,96,60,.2)}
+.tag-rose{background:var(--blush);color:var(--rose-dk);border:1.5px solid rgba(168,86,104,.2)}
+.tag-ok{background:rgba(61,122,85,.1);color:var(--ok);border:1.5px solid rgba(61,122,85,.22)}
+.tag-gold{background:#FDF0DC;color:#8A5C10;border:1.5px solid rgba(192,120,48,.22)}
+.tag-gray{background:#F0EAE4;color:var(--muted);border:1.5px solid rgba(160,96,60,.14)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:10.5px;font-weight:700}
+.badge-enr{background:rgba(61,122,85,.12);color:var(--ok);border:1.5px solid rgba(61,122,85,.25)}
+.badge-new{background:#FDF0DC;color:#8A5C10;border:1.5px solid rgba(192,120,48,.25)}
+.badge-due{background:var(--blush);color:var(--rose-dk);border:1.5px solid rgba(168,86,104,.22)}
+/* Progress */
+.pb-wrap{height:8px;background:var(--blush);border-radius:999px}
+.pb-fill{height:100%;border-radius:999px;background:var(--grad)}
+/* Divider */
+.divider{display:flex;align-items:center;gap:10px;margin:18px 0}
+.divider::before,.divider::after{content:'';flex:1;height:2px;background:rgba(160,96,60,.14)}
+.divider span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em}
+/* Eyebrow */
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-dk);font-weight:800;margin-bottom:7px}
+.eyebrow-w{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,237,227,.65);font-weight:700}
+/* Alert boxes */
+.alert{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-radius:18px}
+.alert-ok{background:rgba(61,122,85,.07);border:1.5px solid rgba(61,122,85,.22)}
+.alert-err{background:rgba(184,56,64,.06);border:1.5px solid rgba(184,56,64,.2)}
+.alert-warn{background:#FDF4DC;border:1.5px solid rgba(192,120,48,.25)}
+.alert-info{background:#EEF4FC;border:1.5px solid rgba(72,120,168,.22)}
+.alert .a-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.alert h4{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.alert p{font-size:11.5px;color:var(--muted)}
+/* Toggle */
+.tog{width:44px;height:24px;border-radius:999px;position:relative;flex-shrink:0;cursor:pointer}
+.tog::after{content:'';width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:2px;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .2s}
+.tog-on{background:var(--grad)}.tog-on::after{right:2px;left:auto}
+.tog-off{background:rgba(160,96,60,.22)}.tog-off::after{left:2px}
+/* Avatar */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.av-rose{background:var(--blush);color:var(--rose-dk)}
+.av-br{background:var(--cream);color:var(--br-md)}
+.av-ok{background:rgba(61,122,85,.12);color:var(--ok)}
+.av-wine{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff}
+/* Chips */
+.chip{display:inline-flex;align-items:center;padding:9px 20px;border-radius:999px;font-size:12.5px;font-weight:600;border:2px solid rgba(160,96,60,.22);color:var(--muted);background:#fff;cursor:pointer;white-space:nowrap}
+.chip-on{background:var(--cream);border-color:var(--br-md);color:var(--br-dk)}
+/* Sidebar nav item */
+.ni{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:2px}
+.ni:hover{background:var(--blush-xs);color:var(--rose-dk)}
+.ni.active{background:var(--blush);color:var(--rose-dk)}
+.ni svg{width:15px;height:15px;flex-shrink:0;opacity:.6}
+.ni.active svg{opacity:1}
+/* Section heading */
+.sh{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-lt);font-weight:700;margin-bottom:14px}
+/* Utility */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.flex{display:flex;align-items:center}
+.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}.gap20{gap:20px}
+.flex-1{flex:1}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.text-muted{color:var(--muted)}.text-br{color:var(--br-md)}.text-rose{color:var(--rose-dk)}
+.text-sm{font-size:12px}.text-xs{font-size:11px}.fw7{font-weight:700}
+
+.screen-root{width:100%;max-width:1440px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;background:var(--ivory)}
+/* Responsive Grid Utilities */
+@media(max-width:1023px){.grid3{grid-template-columns:1fr 1fr!important}.grid2{grid-template-columns:1fr!important}}
+@media(max-width:767px){.grid3{grid-template-columns:1fr!important}.grid2{grid-template-columns:1fr!important}.btn-lg{padding:12px 24px;font-size:13px}.btn-md{padding:9px 18px;font-size:12px}h1{font-size:28px!important}h2{font-size:22px!important}h3{font-size:16px!important}p{font-size:14px!important}}
+</style>
+</head>
+<body>
+<div class="screen-root">
+
+<div style="background:var(--grad);padding:28px 36px;display:flex;justify-content:space-between;align-items:flex-end;position:relative;overflow:hidden">
+  <a href="05_Dashboard.html" style="position:absolute;left:36px;top:28px;display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;z-index:10">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="13.5" r="5" stroke="#FBF7F3" stroke-width="1.4"/><path d="M6 9C6 5.5 14 5.5 14 9" stroke="#FBF7F3" stroke-width="1.4"/><circle cx="10" cy="4" r="2.5" stroke="#C9956A" stroke-width="1.4"/></svg>
+    <span style="color:#FBF7F3;font-weight:600;font-size:12px">Back</span>
+  </a>
+  <div style="position:absolute;right:-50px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(240,210,218,.1)"></div>
+  <div style="position:relative">
+    <p class="eyebrow-w" style="margin-bottom:5px">Learn</p>
+    <h1 style="font-size:26px;color:#fff;font-weight:700;margin-bottom:4px">Resource Library</h1>
+    <p style="font-size:12.5px;color:rgba(245,237,227,.65);font-weight:600">Workbooks, guides &amp; tools at your own pace</p>
+  </div>
+  <div style="display:flex;gap:8px;position:relative;flex-wrap:wrap">
+    <span style="padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer">All topics</span>
+    <span style="padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);color:rgba(245,237,227,.65);font-size:12.5px;font-weight:600;cursor:pointer">Wellness</span>
+    <span style="padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);color:rgba(245,237,227,.65);font-size:12.5px;font-weight:600;cursor:pointer">Income</span>
+    <span style="padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);color:rgba(245,237,227,.65);font-size:12.5px;font-weight:600;cursor:pointer">Nutrition</span>
+  </div>
+</div>
+
+<!-- PURCHASED -->
+<div style="padding:18px 36px 4px;display:flex;justify-content:space-between;align-items:center">
+  <p class="sh" style="margin:0">Purchased resources</p>
+  <span style="font-size:13px;color:var(--br-md);font-weight:700;cursor:pointer">View all →</span>
+</div>
+<div class="grid3" style="gap:18px;padding:0 36px 26px">
+  <div class="card" style="border-radius:22px;cursor:pointer;transition:all .22s">
+    <div style="width:52px;height:52px;border-radius:16px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px">📓</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:6px;font-weight:600">Mindful Mom Workbook Vol. 1</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;font-weight:500">Goal-setting, emotional tracking, and weekly reflections for busy mothers.</p>
+    <div style="margin-top:12px;display:flex;gap:7px"><span class="tag tag-rose">Purchased</span><span class="tag tag-br">PDF</span></div>
+  </div>
+  <div class="card" style="border-radius:22px;cursor:pointer">
+    <div style="width:52px;height:52px;border-radius:16px;background:#FDF4DC;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px">🎧</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:6px;font-weight:600">Mindfulness Audio Series</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;font-weight:500">15 guided meditations for stress, sleep, and mental clarity — anytime, anywhere.</p>
+    <div style="margin-top:12px;display:flex;gap:7px"><span class="tag tag-rose">Purchased</span><span class="tag tag-gold">MP3</span></div>
+  </div>
+  <div class="card" style="border-radius:22px;cursor:pointer;opacity:.72">
+    <div style="width:52px;height:52px;border-radius:16px;background:rgba(61,122,85,.1);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px">🌱</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:6px;font-weight:600">Postpartum Recovery Guide</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;font-weight:500">A physical and emotional roadmap for new mothers navigating postpartum life.</p>
+    <div style="margin-top:12px"><span class="tag tag-ok">Free</span></div>
+  </div>
+</div>
+
+<!-- BROWSE ALL (with skeleton) -->
+<div style="padding:0 36px 6px;display:flex;justify-content:space-between;align-items:center">
+  <p class="sh" style="margin:0">Browse all resources</p>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-ghost btn-xs">Filter</button>
+    <button class="btn btn-ghost btn-xs">Sort by ▾</button>
+  </div>
+</div>
+<div class="grid3" style="gap:18px;padding:0 36px 36px">
+  <!-- Skeleton loading cards -->
+  <div class="card" style="border-radius:22px">
+    <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;margin-bottom:16px"></div>
+    <div style="height:14px;width:80%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:7px;margin-bottom:9px"></div>
+    <div style="height:11px;width:100%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px;margin-bottom:5px"></div>
+    <div style="height:11px;width:65%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px"></div>
+  </div>
+  <div class="card" style="border-radius:22px">
+    <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;margin-bottom:16px"></div>
+    <div style="height:14px;width:72%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:7px;margin-bottom:9px"></div>
+    <div style="height:11px;width:100%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px;margin-bottom:5px"></div>
+    <div style="height:11px;width:55%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px"></div>
+  </div>
+  <div class="card" style="border-radius:22px">
+    <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;margin-bottom:16px"></div>
+    <div style="height:14px;width:86%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:7px;margin-bottom:9px"></div>
+    <div style="height:11px;width:100%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px;margin-bottom:5px"></div>
+    <div style="height:11px;width:70%;background:linear-gradient(90deg,#EDE5DB 25%,#F8F2EC 50%,#EDE5DB 75%);background-size:1000px 100%;animation:shimmer 1.5s infinite;border-radius:6px"></div>
+  </div>
+</div>
+<style>@keyframes shimmer{0%{background-position:-600px 0}100%{background-position:600px 0}}</style>
+
+</div>
+</body>
+</html>
